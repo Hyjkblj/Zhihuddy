@@ -1,0 +1,342 @@
+{
+  "cell": 192,
+  "columns": 12,
+  "actions": [
+    {
+      "state": "idle",
+      "row": 0,
+      "durations": [
+        220,
+        140,
+        140,
+        140,
+        160,
+        220,
+        140,
+        140,
+        140,
+        140,
+        420,
+        160
+      ],
+      "poses": [
+        "neutral standing, arms relaxed at the sides, eye open",
+        "neutral standing, body a little taller as if inhaling slowly",
+        "standing, body at the tallest point of a slow breath",
+        "standing, body settling back down, eye open",
+        "neutral standing, eye open, looking straight ahead",
+        "neutral standing, eye fully closed in a slow blink",
+        "neutral standing, eye half open, blink ending",
+        "neutral standing, eye open, arms relaxed",
+        "standing, very slight lean to the left, eye open",
+        "standing upright again, eye open",
+        "standing, content half-closed eye, relaxed",
+        "back to neutral standing, eye open, arms relaxed"
+      ]
+    },
+    {
+      "state": "walk-right",
+      "row": 1,
+      "durations": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        180
+      ],
+      "poses": [
+        "walking to the right, one leg forward one back, arms swinging",
+        "walking right, passing pose, legs crossing under the body",
+        "walking right, other leg forward, slight body bob up",
+        "walking right, passing pose, body at lowest point",
+        "walking right, leg forward again, arm opposite forward",
+        "walking right, passing pose, head steady",
+        "walking right, near the end of the step",
+        "walking right, settling into the next step, body upright"
+      ]
+    },
+    {
+      "state": "walk-left",
+      "row": 2,
+      "durations": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        180
+      ],
+      "poses": [
+        "walking to the left, body turned slightly left, one leg forward",
+        "walking left, passing pose, legs under the body",
+        "walking left, other leg forward, slight bob",
+        "walking left, passing pose, lowest point",
+        "walking left, leg forward, arm swinging",
+        "walking left, passing pose, head steady",
+        "walking left, near the end of the step",
+        "walking left, settling, body upright"
+      ]
+    },
+    {
+      "state": "wave",
+      "row": 3,
+      "durations": [
+        140,
+        120,
+        110,
+        110,
+        110,
+        140,
+        200,
+        180
+      ],
+      "poses": [
+        "standing, one arm down, other arm starting to lift",
+        "standing, one arm lifting to shoulder height",
+        "standing, one arm raised high, paw open, greeting",
+        "standing, raised paw tilted slightly outward",
+        "standing, raised paw tilted the other way, still waving",
+        "standing, arm coming back down to shoulder height",
+        "standing, arm lowered almost to the side",
+        "standing, both arms down, neutral happy expression"
+      ]
+    },
+    {
+      "state": "headpat",
+      "row": 4,
+      "durations": [
+        130,
+        110,
+        100,
+        110,
+        140,
+        180,
+        240,
+        200
+      ],
+      "poses": [
+        "standing, content expression, about to be patted on the head",
+        "standing, eyes closing happily, head pressing down slightly",
+        "body squashed slightly downward, content closed eyes",
+        "body squashed a little more, happy closed eyes",
+        "body springing back up a little, eyes opening",
+        "body slightly above normal height, eyes open, pleased",
+        "body settling down toward normal",
+        "standing neutral again, content expression"
+      ]
+    },
+    {
+      "state": "failed",
+      "row": 5,
+      "durations": [
+        160,
+        140,
+        140,
+        160,
+        200,
+        260,
+        300,
+        220
+      ],
+      "poses": [
+        "standing, deflated, shoulders dropping, eye half closed",
+        "slumped a little, head lowered, sad expression",
+        "slumped further, head down, eye nearly closed",
+        "lowest point, head hanging, very sad",
+        "still slumped, a small sigh",
+        "starting to recover, head lifting slightly",
+        "more recovered, eye opening",
+        "standing again, still looking a little tired"
+      ]
+    },
+    {
+      "state": "waiting",
+      "row": 6,
+      "durations": [
+        200,
+        180,
+        180,
+        200,
+        220,
+        260,
+        300,
+        220
+      ],
+      "poses": [
+        "standing patiently, looking straight ahead",
+        "glancing to one side, curious",
+        "still glancing aside, small lean",
+        "looking straight again",
+        "small upward bounce, body slightly raised",
+        "landing from the small bounce, body slightly squashed",
+        "settled, patient expression",
+        "standing patiently again, neutral"
+      ]
+    },
+    {
+      "state": "working",
+      "row": 7,
+      "durations": [
+        120,
+        100,
+        100,
+        120,
+        100,
+        100,
+        120,
+        160
+      ],
+      "poses": [
+        "standing, front facing, arms moving as if typing quickly",
+        "arms raised a little, busy working",
+        "arms lower, quick small movement",
+        "arms raised again, focused",
+        "leaning slightly forward, working fast",
+        "small body bob while working",
+        "arms moving, concentrated expression",
+        "brief pause, still focused, arms still"
+      ]
+    },
+    {
+      "state": "thinking",
+      "row": 8,
+      "durations": [
+        220,
+        200,
+        220,
+        260,
+        300,
+        260,
+        220,
+        200
+      ],
+      "poses": [
+        "standing, head tilted slightly, thinking",
+        "head tilted more, eye looking up to one side",
+        "head tilt the other way, pondering",
+        "leaning forward a little, focused thought",
+        "one paw raised toward the chin, considering",
+        "paw still at the chin, eye narrowed",
+        "paw lowering back down, still thinking",
+        "head straight again, thoughtful expression"
+      ]
+    },
+    {
+      "state": "sleeping",
+      "row": 9,
+      "durations": [
+        400,
+        400,
+        400,
+        400,
+        500,
+        500,
+        500,
+        600
+      ],
+      "poses": [
+        "standing but sleepy, head drooping, both eyes closed",
+        "head drooping lower, body relaxed, sleeping",
+        "body sagging as if dozing on its feet",
+        "deep doze, head low, body slumped",
+        "very slow breath, body slightly rising, asleep",
+        "slowest point, body at rest, asleep",
+        "tiny twitch of an ear while asleep",
+        "still asleep, calm and settled"
+      ]
+    },
+    {
+      "state": "drinking",
+      "row": 10,
+      "durations": [
+        180,
+        160,
+        160,
+        180,
+        200,
+        220,
+        240,
+        200
+      ],
+      "poses": [
+        "standing, holding a small glass with a straw and umbrella in one paw",
+        "lifting the glass toward the mouth",
+        "glass at the mouth, sipping",
+        "still sipping, eye content",
+        "lowering the glass slightly, small satisfied pause",
+        "glass lowered a bit more",
+        "glass nearly back down",
+        "standing with the glass held low, content"
+      ]
+    },
+    {
+      "state": "sparkle",
+      "row": 11,
+      "durations": [
+        120,
+        100,
+        100,
+        120,
+        120,
+        140,
+        180,
+        160
+      ],
+      "poses": [
+        "standing, one paw raised, a small yellow four-pointed sparkle appears beside it",
+        "paw raised higher, the yellow sparkle larger and brighter",
+        "paw at its highest, sparkle at maximum size",
+        "sparkle beginning to shrink, paw still up",
+        "sparkle smaller, paw lowering",
+        "sparkle tiny, paw nearly down",
+        "sparkle almost gone, paw down",
+        "both arms down, sparkle gone, pleased expression"
+      ]
+    },
+    {
+      "state": "dragged",
+      "row": 12,
+      "durations": [
+        160,
+        160,
+        160,
+        200
+      ],
+      "poses": [
+        "being lifted by the scruff, body hanging, arms dangling, legs loose",
+        "hanging, body swinging slightly to one side",
+        "hanging, swinging back the other way",
+        "hanging still, resigned expression, arms dangling"
+      ]
+    },
+    {
+      "state": "talking",
+      "row": 13,
+      "durations": [
+        140,
+        120,
+        120,
+        140,
+        140,
+        160,
+        200,
+        180
+      ],
+      "poses": [
+        "standing, mouth slightly open as if speaking",
+        "mouth more open, mid word",
+        "mouth closing, listening",
+        "mouth slightly open again, speaking",
+        "mouth open wider, making a point",
+        "mouth closing, calm",
+        "mouth small, eye friendly",
+        "mouth closed, attentive smile"
+      ]
+    }
+  ]
+}

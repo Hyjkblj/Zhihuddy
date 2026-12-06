@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self'; font-src 'self'" />
+  <link rel="stylesheet" href="settings.css" />
+  <title>知友 · 设置</title>
+</head>
+<body>
+  <main id="panel">
+    <header>
+      <h1>设置</h1>
+      <button type="button" id="close" title="关闭">×</button>
+    </header>
+
+    <div class="body">
+      <nav class="tabs" aria-label="设置分类">
+        <button type="button" data-tab="model" class="active">模型</button>
+        <button type="button" data-tab="zhihu">知乎</button>
+        <button type="button" data-tab="observe">观察</button>
+        <button type="button" data-tab="keys">快捷键</button>
+      </nav>
+
+      <div class="panes">
+        <div class="pane" data-pane="model">
+          <label class="field">
+            <span>API Key</span>
+            <input id="set-api-key" type="password" autocomplete="off" spellcheck="false" />
+          </label>
+          <label class="field">
+            <span>厂商</span>
+            <select id="set-provider"></select>
+          </label>
+          <label class="field">
+            <span>Base URL</span>
+            <input id="set-base-url" type="text" spellcheck="false" placeholder="留空使用默认" />
+          </label>
+          <label class="field">
+            <span>模型</span>
+            <div class="row">
+              <select id="set-model"></select>
+              <button type="button" id="set-model-refresh" class="mini">刷新</button>
+            </div>
+          </label>
+          <p class="hint" id="model-note">选好厂商后点「刷新」，读取该厂商可用的模型。</p>
+        </div>
+
+        <div class="pane hidden" data-pane="zhihu">
+          <div class="auth">
+            <p class="auth-status" id="auth-status">正在检查授权…</p>
+            <ol class="steps">
+              <li>打开 <button type="button" class="link" id="auth-open">知乎开放平台</button> 并登录</li>
+              <li>在个人资料页手动生成 Access Secret</li>
+              <li>复制它，粘贴到下面，点「授权」</li>
+            </ol>
+            <label class="field">
+              <span>Access Secret</span>
+              <div class="row">
+                <input id="set-secret" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴 Access Secret" />
+                <button type="button" id="auth-apply" class="mini">授权</button>
+              </div>
+            </label>
+            <p class="hint">密钥只写入你本机的系统凭证库，不会上传到别处。</p>
+          </div>
+          <label class="field">
+            <span>知乎 CLI 目录</span>
+            <input id="set-cli" type="text" spellcheck="false" placeholder="留空自动查找" />
+          </label>
+          <p class="hint">留空时会在程序旁、上级目录和用户目录里自动查找 .zhihu-cli。</p>
+        </div>
+
+        <div class="pane hidden" data-pane="observe">
+          <label class="switch">
+            <input id="set-observer" type="checkbox" />
+            <span>观察屏幕</span>
+          </label>
+          <p class="hint">开启后按节奏读取前台窗口标题和焦点控件，不截图。</p>
+          <label class="field">
+            <span>气质</span>
+            <select id="set-temperament">
+              <option value="clingy">黏人</option>
+              <option value="normal">普通</option>
+              <option value="reserved">克制</option>
+              <option value="aloof">冷淡</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="pane hidden" data-pane="keys">
+          <label class="field"><span>知乎检索选中内容</span><button type="button" class="keycap" id="key-search-selection"></button></label>
+          <label class="field"><span>有梗（关联热榜）</span><button type="button" class="keycap" id="key-hot-selection"></button></label>
+          <label class="field"><span>看我在干嘛</span><button type="button" class="keycap" id="key-observe-now"></button></label>
+          <label class="field"><span>显示/隐藏宠物</span><button type="button" class="keycap" id="key-toggle-pet"></button></label>
+          <label class="field"><span>预览动画</span><button type="button" class="keycap" id="key-preview"></button></label>
+          <p class="hint">点一下再按组合键。Esc 取消，Backspace 清空恢复默认。</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <span id="note"></span>
+      <button type="button" id="restart">重启</button>
+      <button type="button" id="save">保存</button>
+    </footer>
+  </main>
+  <script type="module" src="settings.js"></script>
+</body>
+</html>

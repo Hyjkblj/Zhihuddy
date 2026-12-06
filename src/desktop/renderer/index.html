@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self'; font-src 'self'" />
+  <link rel="stylesheet" href="pet.css" />
+  <title>ZhiHuddy</title>
+</head>
+<body>
+  <section id="card" class="hidden" aria-live="polite">
+    <header>
+      <button data-tab="sources" class="active">知乎</button>
+      <button data-tab="hot">有梗</button>
+      <button id="card-close" title="关闭">×</button>
+    </header>
+    <p id="card-query"></p>
+    <ul id="card-sources"></ul>
+    <ul id="card-hot" class="hidden"></ul>
+    <p id="card-notice" class="hidden"></p>
+  </section>
+
+  <div id="bubble" class="hidden" role="status" aria-live="polite">
+    <span id="bubble-text"></span>
+    <button type="button" id="bubble-close" class="panel-close" title="关闭">×</button>
+  </div>
+  <div id="quick" aria-label="快速检索">
+    <button type="button" data-quick="sources">知乎</button>
+    <button type="button" data-quick="hot">有梗</button>
+  </div>
+
+  <div id="pet" class="state-idle" title="点我说话">
+    <div id="sprite" class="hidden"></div>
+    <div id="resize" title="拖动缩放" role="slider" aria-label="缩放"></div>
+  </div>
+
+  <nav id="dock" aria-label="快捷功能">
+    <button type="button" data-action="settings" title="设置">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"/></svg>
+    </button>
+    <button type="button" data-action="chat" title="对话">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+    </button>
+    <button type="button" data-action="search" title="检索选中内容">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>
+    </button>
+    <button type="button" data-action="observe" title="看我在干嘛">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg>
+    </button>
+  </nav>
+
+  <section id="settings" class="hidden" role="dialog" aria-label="设置">
+    <header>
+      <h2>设置</h2>
+      <button type="button" id="settings-close" class="panel-close" title="关闭">×</button>
+    </header>
+
+    <div class="settings-body">
+      <nav class="settings-tabs" aria-label="设置分类">
+        <button type="button" data-tab="model" class="active">模型</button>
+        <button type="button" data-tab="zhihu">知乎</button>
+        <button type="button" data-tab="observe">观察</button>
+        <button type="button" data-tab="keys">快捷键</button>
+      </nav>
+
+      <div class="settings-panes">
+        <div class="pane" data-pane="model">
+          <label class="field">
+            <span>API Key</span>
+            <input id="set-api-key" type="password" autocomplete="off" spellcheck="false" />
+          </label>
+          <label class="field">
+            <span>厂商</span>
+            <select id="set-provider"></select>
+          </label>
+          <label class="field">
+            <span>Base URL</span>
+            <input id="set-base-url" type="text" spellcheck="false" placeholder="留空使用默认" />
+          </label>
+          <label class="field">
+            <span>模型</span>
+            <div class="row">
+              <select id="set-model"></select>
+              <button type="button" id="set-model-refresh" class="mini">刷新</button>
+            </div>
+          </label>
+          <p class="hint" id="model-note">选好厂商后点「刷新」，读取该厂商可用的模型。</p>
+        </div>
+
+        <div class="pane hidden" data-pane="zhihu">
+          <label class="field">
+            <span>知乎 CLI 目录</span>
+            <input id="set-cli" type="text" spellcheck="false" placeholder="留空自动查找" />
+          </label>
+          <p class="hint">留空时会在程序旁、上级目录和用户目录里自动查找 .zhihu-cli。</p>
+        </div>
+
+        <div class="pane hidden" data-pane="observe">
+          <label class="switch">
+            <input id="set-observer" type="checkbox" />
+            <span>观察屏幕</span>
+          </label>
+          <p class="hint">开启后按节奏读取前台窗口标题和焦点控件，不截图。</p>
+          <label class="field">
+            <span>气质</span>
+            <select id="set-temperament">
+              <option value="clingy">黏人</option>
+              <option value="normal">普通</option>
+              <option value="reserved">克制</option>
+              <option value="aloof">冷淡</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="pane hidden" data-pane="keys">
+          <label class="field">
+            <span>知乎检索选中内容</span>
+            <button type="button" class="keycap" id="key-search-selection"></button>
+          </label>
+          <label class="field">
+            <span>有梗（关联热榜）</span>
+            <button type="button" class="keycap" id="key-hot-selection"></button>
+          </label>
+          <label class="field">
+            <span>看我在干嘛</span>
+            <button type="button" class="keycap" id="key-observe-now"></button>
+          </label>
+          <label class="field">
+            <span>显示/隐藏宠物</span>
+            <button type="button" class="keycap" id="key-toggle-pet"></button>
+          </label>
+          <label class="field">
+            <span>预览动画</span>
+            <button type="button" class="keycap" id="key-preview"></button>
+          </label>
+          <p class="hint">格式如 Ctrl+Alt+Q。留空恢复默认，重启后生效。</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <span id="settings-note"></span>
+      <button type="button" id="settings-restart">重启</button>
+      <button type="button" id="settings-save">保存</button>
+    </footer>
+  </section>
+  <form id="ask" class="hidden" autocomplete="off">
+    <input id="prompt" type="text" placeholder="问点什么…" maxlength="500" />
+    <button id="send" type="submit">发送</button>
+    <button type="button" id="ask-close" class="panel-close" title="关闭">×</button>
+  </form>
+  <script type="module" src="pet.js"></script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+/* ZCOOL KuaiLe, SIL OFL 1.1. Bundled so every machine renders the same. */
+@font-face {
+  font-family: "ZhiHuddy";
+  src: url("assets/kuaile.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  /* One ink for every outline: the sprite is drawn with the same black marker. */
+  --ink: #14110f;
+  --paper: #ffffff;
+  --muted: #6b625c;
+  --accent: #ffd84d;
+  --stroke: 2px;
+  /* The outline the pet is drawn with, one step heavier for chrome. */
+  --chrome-stroke: 2.5px;
+  --radius: 16px;
+}
+
+html, body {
+  margin: 0; height: 100%; background: transparent; overflow: hidden;
+  font: 13px/1.5 "ZhiHuddy", system-ui, "Segoe UI", sans-serif; color: var(--ink);
+  user-select: none;
+}
+.hidden { display: none !important; }
+
+/* --- the pet --------------------------------------------------------- */
+/* The sprite is the pet: no panel, no shadow, no background. */
+#pet {
+  position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%);
+  width: 192px; height: 192px;
+  display: block; background: none; box-shadow: none; border-radius: 0;
+  cursor: grab; -webkit-app-region: no-drag;
+}
+#pet:active { cursor: grabbing; }
+#sprite {
+  width: 192px; height: 192px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* --- shared marker surface ------------------------------------------- */
+/* White fill, black marker outline, offset shadow: the same hand-drawn look
+   the sprite uses, so the chrome reads as part of the character. */
+#bubble, #ask, #card, #settings, #dock button, #send,
+#card header button, #settings-save, #settings-close, #card-close {
+  border: var(--chrome-stroke) solid var(--ink);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* --- bubble ---------------------------------------------------------- */
+/* A speech bubble that hugs the pet, with a tail pointing down at it.
+   The wheel icons reach up to bottom:210px, so an open wheel lifts the
+   bubble above them and caps it to a single line. */
+#bubble {
+  /* bottom 288 + max-height 120 keeps the top inside the 420px window. */
+  position: absolute; left: 16px; right: 16px; bottom: 288px;
+  /* The tail hangs below the box, so the container must not scroll or clip. */
+  max-height: 120px; overflow: visible; padding: 8px 12px;
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--ink);
+  /* Whitespace stays collapsed here: pre-wrap on the container would preserve
+     the newlines and indentation of the markup and balloon the box. */
+  white-space: normal;
+  z-index: 2;
+  -webkit-app-region: no-drag;
+}
+/* The model's line breaks belong to the text, not to the container. */
+#bubble-text {
+  display: block;
+  /* 120px box minus borders and padding leaves 101px of text room. */
+  max-height: 101px; overflow-y: auto;
+  white-space: pre-wrap; word-break: break-word; user-select: text;
+}
+/* A thin ink scrollbar instead of the default grey track. */
+#bubble-text::-webkit-scrollbar { width: 6px; }
+#bubble-text::-webkit-scrollbar-track { background: transparent; }
+#bubble-text::-webkit-scrollbar-thumb {
+  background: var(--ink); border-radius: 3px;
+}
+/* Tail: a rotated square that repeats the fill and the two lower edges. */
+#bubble::after {
+  content: "";
+  position: absolute; left: 50%; bottom: -9px;
+  width: 14px; height: 14px; margin-left: -7px;
+  background: var(--paper);
+  border-right: var(--chrome-stroke) solid var(--ink);
+  border-bottom: var(--chrome-stroke) solid var(--ink);
+  transform: rotate(45deg);
+}
+#bubble.error { color: #b3261e; }
+
+/* The highest icon tops out at bottom:210px, so a bubble at 288 already clears
+   the wheel by 78px. Lifting it further pushed its top past the window edge and
+   forced a scrollbar, so no dock-open override is needed. */
+
+/* --- input ----------------------------------------------------------- */
+#ask {
+  position: absolute; left: 16px; right: 16px; bottom: 16px;
+  display: flex; gap: 6px; align-items: center;
+  padding: 5px 6px; border-radius: 14px;
+  -webkit-app-region: no-drag;
+}
+/* The panel carries the outline, so the field inside stays flush. */
+#prompt {
+  flex: 1; padding: 5px 7px; border: 0; border-radius: 10px;
+  background: transparent; font: inherit; outline: none; min-width: 0;
+}
+#prompt:focus { box-shadow: inset 0 0 0 2px var(--accent); }
+#send {
+  padding: 5px 13px; border-radius: 10px; cursor: pointer;
+  font: inherit; font-weight: 600;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform .1s ease, box-shadow .1s ease;
+}
+#send:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: none; }
+#send:disabled { color: var(--muted); box-shadow: none; cursor: default; }
+
+/* One close affordance for every panel: a marker circle on the top-right corner. */
+.panel-close {
+  position: absolute; top: -9px; right: -9px;
+  width: 20px; height: 20px; padding: 0;
+  display: grid; place-items: center;
+  border: var(--chrome-stroke) solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper); color: var(--ink);
+  font: 600 12px/1 inherit;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform .1s ease, box-shadow .1s ease;
+}
+.panel-close:active { transform: translate(2px, 2px); box-shadow: none; }
+
+/* --- card ------------------------------------------------------------ */
+#card {
+  position: absolute; left: 10px; right: 10px; bottom: 12px; top: 12px;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 10px; border-radius: var(--radius);
+  -webkit-app-region: no-drag;
+}
+#card header { display: flex; gap: 6px; align-items: center; }
+#card header button {
+  padding: 3px 10px; border-radius: 10px; cursor: pointer;
+  font: inherit;
+}
+#card header button.active { background: var(--accent); font-weight: 600; }
+#card header #card-close {
+  margin-left: auto; padding: 0 6px; box-shadow: none; font-size: 15px; line-height: 1;
+}
+#card-query { margin: 0; font-weight: 700; word-break: break-word; }
+#card ul { margin: 0; padding: 0; list-style: none; overflow-y: auto; flex: 1; }
+#card li { padding: 6px 0; border-top: 1px dashed rgba(20, 17, 15, .25); }
+#card li:first-child { border-top: 0; }
+.card-link {
+  padding: 0; border: 0; background: transparent; cursor: pointer;
+  color: #1f4fd8; font: inherit; font-weight: 600; text-align: left; word-break: break-word;
+}
+.card-link:hover { text-decoration: underline; }
+.card-excerpt { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+#card-notice { margin: 0; color: #b3261e; font-size: 12px; }
+
+/* --- resize handle --------------------------------------------------- */
+/* Sits on the pet's lower-left corner, the corner the window keeps fixed while
+   it grows, so the handle stays under the pointer for the whole drag. */
+/* No button: an invisible corner hotspot whose only affordance is the cursor.
+   On hover two short strokes hint at the corner without drawing a control. */
+/* A child of the pet, so it follows wherever the pet sits instead of relying on
+   window coordinates that drift with scale and DPI. It hangs off the pet's
+   lower-left outside edge: a press there can only mean resize, and dragging the
+   pet is never intercepted. */
+/* The tail occupies x 21-35, y 107-132 of the 192px cell (measured from the
+   sprite's alpha), so its lower-left corner sits at left:21px, bottom:60px.
+   The grip goes diagonally below that, and is drawn large enough to read as a
+   handle rather than a speck. */
+/* Nothing is drawn: the element is only a 54px hit area. The cursor change is the
+   whole affordance, so the pet stays clean and the target is still easy to hit. */
+#resize {
+  position: absolute; left: -3px; bottom: 4px;
+  width: 52px; height: 52px;
+  background: none; border: 0; box-shadow: none;
+  /* The grip is below-left of the pet, so the resize axis is ↙↗. */
+  cursor: nesw-resize;
+  z-index: 4;
+  -webkit-app-region: no-drag;
+}
+
+
+/* --- quick actions --------------------------------------------------- */
+/* Two chips on the pet's left flank: out of the wheel's way on the right and
+   clear of the bubble above. They appear on hover, so they cost no space. */
+#quick {
+  position: absolute; left: 10px; bottom: 210px;
+  display: flex; flex-direction: column; gap: 6px;
+  opacity: 0; transform: translateX(-6px); pointer-events: none;
+  transition: opacity .16s ease, transform .18s cubic-bezier(.2, .9, .25, 1);
+  -webkit-app-region: no-drag;
+}
+#quick.show { opacity: 1; transform: none; pointer-events: auto; }
+#quick button {
+  width: 54px; padding: 6px 0; border-radius: 10px; cursor: pointer;
+  border: var(--chrome-stroke) solid var(--ink); background: var(--paper);
+  color: var(--ink); font: 600 11px/1 inherit;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform .1s ease, box-shadow .1s ease, background .12s ease;
+}
+#quick button:hover { background: var(--accent); }
+#quick button:active { transform: translate(2px, 2px); box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  #quick { transition: opacity .15s ease; transform: none; }
+}
+
+/* --- dock ------------------------------------------------------------ */
+/* A wheel anchored on the pet itself. The icons sit in the lower-right quadrant
+   and share a tight 110px radius: neighbours are ~48px apart, so 40px buttons
+   leave only an 8px gap between them. */
+#dock {
+  position: absolute;
+  /* Dead centre of the 192x192 pet, which sits 84px from the bottom. */
+  left: 50%; bottom: 180px;
+  width: 0; height: 0;
+  pointer-events: none;
+  -webkit-app-region: no-drag;
+}
+#dock button {
+  --angle: 0deg;
+  --radius: 0px;
+  --scale: .3;
+  position: absolute; left: 50%; top: 50%;
+  width: 40px; height: 40px; margin: -20px 0 0 -20px;
+  border-radius: 50%;
+  display: grid; place-items: center; padding: 0;
+  color: var(--ink); cursor: pointer;
+  opacity: 0;
+  transform: rotate(var(--angle)) translateX(var(--radius)) rotate(calc(-1 * var(--angle))) scale(var(--scale));
+  transition: transform .3s cubic-bezier(.2, .9, .25, 1), opacity .18s ease,
+              background .12s ease, box-shadow .12s ease;
+}
+#dock.open { pointer-events: auto; }
+#dock.open button { --radius: 110px; --scale: 1; opacity: 1; }
+#dock button:hover { background: var(--accent); }
+#dock button:active { --scale: .9; box-shadow: 1px 1px 0 var(--ink); }
+#dock button svg {
+  width: 19px; height: 19px; fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Four points fanning down the lower-right corner. 25 degree gaps keep the row
+   compact while still leaving every icon separately clickable. */
+#dock button:nth-child(1) { --angle: 5deg;   transition-delay: 0ms; }
+#dock button:nth-child(2) { --angle: -20deg; transition-delay: 22ms; }
+#dock button:nth-child(3) { --angle: -45deg; transition-delay: 44ms; }
+#dock button:nth-child(4) { --angle: -70deg; transition-delay: 66ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  #dock button {
+    transition: opacity .15s ease;
+    transform: rotate(var(--angle)) translateX(var(--radius)) rotate(calc(-1 * var(--angle)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #settings .keycap.recording { animation: none; }
+}
+
+#settings footer { display: flex; align-items: center; gap: 6px; }
+#settings-note { font-size: 11px; color: var(--muted); flex: 1; }
+#settings-save, #settings-restart {
+  padding: 6px 12px; border-radius: 9px; cursor: pointer;
+  font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1;
+  transition: transform .1s ease, box-shadow .1s ease;
+}
+#settings-restart { box-shadow: none; }
+#settings-save:active, #settings-restart:active {
+  transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink);
+}
+
+.settings-panes::-webkit-scrollbar { width: 5px; }
+.settings-panes::-webkit-scrollbar-track { background: transparent; }
+.settings-panes::-webkit-scrollbar-thumb { background: rgba(20, 17, 15, .35); border-radius: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  #settings { transition: none; }
+}

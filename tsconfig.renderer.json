@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "rootDir": "src/desktop",
+    "outDir": "dist-cjs/desktop",
+    "declaration": false,
+    "verbatimModuleSyntax": false,
+    "noEmit": false
+  },
+  "include": [
+    "src/desktop/renderer/**/*.ts",
+    "src/desktop/quota/**/*.ts",
+    "src/desktop/guide/**/*.ts",
+    "src/desktop/settings/**/*.ts"
+  ],
+  "exclude": [
+    "src/desktop/renderer/assets/**"
+  ]
+}

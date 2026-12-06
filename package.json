@@ -1,0 +1,72 @@
+{
+  "name": "zhi-huddy-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist-cjs/desktop/main.js",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:desktop": "tsc -p tsconfig.desktop.json && tsc -p tsconfig.renderer.json && node scripts/mark-cjs.mjs && node scripts/copy-renderer-assets.mjs",
+    "desktop": "npm run build:desktop && node scripts/run-desktop.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "dist": "npm run build:desktop && electron-builder --dir",
+    "dist:installer": "npm run build:desktop && electron-builder"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "koffi": "^3.4.0"
+  },
+  "build": {
+    "appId": "app.zhihuddy.desktop",
+    "productName": "ZhiHuddy",
+    "electronVersion": "33.4.11",
+    "directories": {
+      "output": "dist-pkg"
+    },
+    "files": [
+      "dist-cjs/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../.zhihu-cli",
+        "to": ".zhihu-cli",
+        "filter": ["**/*", "!**/update-cache/**"]
+      }
+    ],
+    "asarUnpack": [
+      "**/node_modules/koffi/**",
+      "**/node_modules/@koromix/**",
+      "**/desktop/observer/uia/*.ps1"
+    ],
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "src/desktop/renderer/assets/icon-256.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "ZhiHuddy"
+    }
+  }
+}

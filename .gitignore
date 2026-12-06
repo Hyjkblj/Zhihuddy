@@ -1,0 +1,32 @@
+node_modules/
+dist/
+dist-cjs/
+dist-pkg*/
+dist-portable/
+dist-installer/
+dist-final/
+release/
+.data/
+.npm-tmp/
+*.log
+*.tsbuildinfo
+
+# generated pet animation frames
+.cache/
+
+# downloaded font candidates, not part of the build
+.fonts/
+
+# local scratch scripts
+.r*.ps1
+.rect*.ps1
+.enum*.py
+.probe.cjs
+.measure.cjs
+.final*.ps1
+.ship.ps1
+.focus.ps1
+.noop.ps1
+.all.ps1
+.fc*.py
+.v.py

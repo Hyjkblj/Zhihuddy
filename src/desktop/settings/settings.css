@@ -1,0 +1,131 @@
+@font-face {
+  font-family: "ZhiHuddy";
+  src: url("assets/kuaile.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --ink: #14110f;
+  --paper: #ffffff;
+  --muted: #6b625c;
+  --accent: #ffd84d;
+  --line: rgba(20, 17, 15, .25);
+}
+
+html, body {
+  margin: 0; height: 100%; background: transparent; overflow: hidden;
+  font: 16px/1.5 "ZhiHuddy", system-ui, "Segoe UI", sans-serif; color: var(--ink);
+  user-select: none;
+}
+.hidden { display: none !important; }
+
+/* The card itself is the drag handle; controls opt out below. */
+#panel {
+  position: absolute; inset: 0; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 18px 20px 16px;
+  background: var(--paper);
+  border: 3px solid var(--ink); border-radius: 18px;
+  box-shadow: 6px 6px 0 var(--ink);
+  -webkit-app-region: drag;
+}
+#panel header, #panel footer, #panel .body, #panel button, #panel input, #panel select {
+  -webkit-app-region: no-drag;
+}
+
+header { display: flex; align-items: center; }
+h1 { margin: 0; font-size: 22px; font-weight: 700; }
+#close {
+  margin-left: auto; width: 30px; height: 30px; padding: 0;
+  border: 2.5px solid var(--ink); border-radius: 50%;
+  background: var(--paper); color: var(--ink);
+  font: 600 17px/1 inherit; cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform .1s ease, box-shadow .1s ease;
+}
+#close:hover { background: var(--accent); }
+#close:active { transform: translate(2px, 2px); box-shadow: none; }
+
+.body { display: flex; gap: 12px; flex: 1; min-height: 0; }
+
+.tabs { display: flex; flex-direction: column; gap: 4px; width: 92px; flex: 0 0 92px; }
+.tabs button {
+  padding: 9px 4px; border-radius: 11px; cursor: pointer;
+  border: 0; background: transparent; color: var(--muted);
+  font-size: 17px; font-weight: 600; line-height: 1.2; text-align: center;
+}
+.tabs button:hover { background: rgba(20, 17, 15, .07); color: var(--ink); }
+.tabs button.active { background: var(--accent); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+
+.panes { flex: 1; min-width: 0; overflow-y: auto; padding-right: 4px; }
+.pane { display: flex; flex-direction: column; gap: 10px; }
+
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field > span { font-size: 14px; font-weight: 600; color: var(--muted); }
+input[type="text"], input[type="password"], select {
+  padding: 7px 9px; border-radius: 10px;
+  border: 2.5px solid var(--ink); background: var(--paper);
+  font: 16px/1.4 inherit; outline: none; min-width: 0;
+}
+input:focus, select:focus { box-shadow: 0 0 0 3px var(--accent); }
+.switch { display: flex; gap: 8px; align-items: center; font-size: 17px; font-weight: 600; }
+.switch input { accent-color: var(--ink); }
+.hint { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.row { display: flex; gap: 6px; align-items: stretch; }
+.row select { flex: 1; min-width: 0; }
+.mini {
+  flex: 0 0 auto; padding: 0 12px; border-radius: 10px; cursor: pointer;
+  border: 2.5px solid var(--ink); background: var(--paper); color: var(--ink);
+  font-size: 15px; font-weight: 600; box-shadow: 2px 2px 0 var(--ink);
+  transition: transform .1s ease, box-shadow .1s ease;
+}
+.mini:active { transform: translate(2px, 2px); box-shadow: none; }
+.mini:disabled { color: var(--muted); box-shadow: none; cursor: default; }
+
+/* A hotkey field records the next chord instead of accepting typed text. */
+.keycap {
+  display: block; width: 100%; min-height: 34px; box-sizing: border-box;
+  padding: 5px 10px; border-radius: 10px; cursor: pointer; text-align: center;
+  border: 2.5px solid var(--ink); background: var(--paper); color: var(--ink);
+  font: 600 16px/1.3 "ZhiHuddy", ui-monospace, "Consolas", monospace;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform .1s ease, box-shadow .1s ease, background .12s ease;
+}
+.keycap:hover { background: rgba(20, 17, 15, .05); }
+.keycap:active { transform: translate(2px, 2px); box-shadow: none; }
+.keycap.unset { color: var(--muted); font-weight: 400; }
+.keycap.recording { background: var(--accent); font-weight: 600; animation: pulse 1.1s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1 } 50% { opacity: .55 } }
+@media (prefers-reduced-motion: reduce) { .keycap.recording { animation: none; } }
+
+/* Zhihu authorisation: a short ordered list is clearer than a paragraph. */
+.auth {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 10px 12px; border-radius: 12px;
+  border: 2px dashed var(--line);
+}
+.auth-status { margin: 0; font-size: 15px; font-weight: 600; }
+.auth-status.ok { color: #1e8449; }
+.auth-status.bad { color: #c0392b; }
+.steps { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; color: var(--ink); }
+.link {
+  padding: 0; border: 0; background: transparent; cursor: pointer;
+  color: #1f4fd8; font: 600 14px/1 inherit; text-decoration: underline;
+}
+.link:hover { color: var(--ink); }
+
+footer { display: flex; align-items: center; gap: 8px; }
+#note { font-size: 13px; color: var(--muted); flex: 1; }
+#restart, #save {
+  padding: 8px 16px; border-radius: 11px; cursor: pointer;
+  border: 2.5px solid var(--ink); background: var(--paper); color: var(--ink);
+  font-size: 17px; font-weight: 600; line-height: 1;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform .1s ease, box-shadow .1s ease;
+}
+#save { background: var(--accent); }
+#restart:active, #save:active { transform: translate(3px, 3px); box-shadow: none; }
+
+.panes::-webkit-scrollbar { width: 6px; }
+.panes::-webkit-scrollbar-track { background: transparent; }
+.panes::-webkit-scrollbar-thumb { background: rgba(20, 17, 15, .35); border-radius: 3px; }

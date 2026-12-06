@@ -1,0 +1,21 @@
+:root { color-scheme: light; }
+body {
+  margin: 0; padding: 14px 16px;
+  font: 13px/1.5 "Segoe UI", system-ui, sans-serif; color: #1f2328;
+  background: #f7f9fc; user-select: none;
+}
+header { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+h1 { margin: 0; font-size: 15px; }
+#status { color: #5b667c; font-size: 12px; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { padding: 7px 0; border-top: 1px solid #e6ebf3; }
+li:first-child { border-top: 0; }
+.line { display: flex; justify-content: space-between; gap: 8px; }
+.label { font-weight: 600; }
+.count { color: #5b667c; font-variant-numeric: tabular-nums; }
+.bar { height: 6px; margin-top: 5px; border-radius: 3px; background: #e2e8f2; overflow: hidden; }
+.fill { height: 100%; background: #4c7dff; }
+li.low .fill { background: #e0a13a; }
+li.exhausted .fill { background: #d64533; }
+li.exhausted .count { color: #b3261e; }
+footer { margin-top: 12px; color: #7b8598; font-size: 11px; }
