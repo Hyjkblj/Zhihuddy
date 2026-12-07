@@ -38,12 +38,20 @@ export interface ObserveInput {
 /**
  * Decides whether this tick is worth an observation. Every input is local and
  * free, so this runs on every tick without cost; only a true result reaches UIA.
+ *
+ * A window change always qualifies. Staying in one window for longer than the
+ * tick interval also qualifies, which is what makes the frequency setting
+ * visible: without it, working in a single window would silence the pet
+ * forever no matter how short the interval is.
  */
 export function shouldObserve(input: ObserveInput): boolean {
   if (!input.cadence.active) return false
-  if (input.lastWindowKey !== null && input.currentWindowKey === input.lastWindowKey) return false
-  if (input.lastCaptureAt !== null && input.now - input.lastCaptureAt < input.minCaptureGapMs) return false
-  return true
+  const sinceLast = input.lastCaptureAt === null ? Number.POSITIVE_INFINITY : input.now - input.lastCaptureAt
+  if (sinceLast < input.minCaptureGapMs) return false
+  const windowChanged = input.lastWindowKey === null || input.currentWindowKey !== input.lastWindowKey
+  if (windowChanged) return true
+  // Same window: only speak again once a full tick has passed.
+  return sinceLast >= input.cadence.tickMs
 }
 
 /** Builds the comparable key for a window. */

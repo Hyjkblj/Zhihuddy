@@ -21,6 +21,10 @@ export interface Win32Api {
   getProcessName(pid: number): string
   /** Outer rectangle of a window in physical pixels, or null when it cannot be read. */
   getWindowRect(hwnd: unknown): { left: number; top: number; right: number; bottom: number } | null
+  /** The window below the given one in z-order, or null at the bottom of the stack. */
+  getWindowBelow(hwnd: unknown): unknown
+  /** False for a window that is minimised or hidden. */
+  isWindowVisible(hwnd: unknown): boolean
 }
 
 let api: Win32Api | null = null
@@ -47,6 +51,8 @@ export function loadWin32(): Win32Api | null {
   const keybd_event = user32.func("void keybd_event(uint8 bVk, uint8 bScan, uint32 dwFlags, void *dwExtraInfo)")
   const RECT = koffi.struct("RECT", { left: "long", top: "long", right: "long", bottom: "long" })
   const GetWindowRect = user32.func("int GetWindowRect(void *hWnd, _Out_ RECT *lpRect)")
+  const GetWindow = user32.func("void *GetWindow(void *hWnd, uint32 uCmd)")
+  const IsWindowVisible = user32.func("int IsWindowVisible(void *hWnd)")
 
   api = {
     // The hotkey path needs the selection on the clipboard, and asking the user
@@ -59,6 +65,12 @@ export function loadWin32(): Win32Api | null {
     },
 
     getForegroundWindow: () => GetForegroundWindow(),
+
+    // GW_HWNDNEXT walks down the z-order, which is how the window behind the
+    // pet is found without enumerating every window on the desktop.
+    getWindowBelow: (hwnd: unknown) => GetWindow(hwnd, 2) ?? null,
+
+    isWindowVisible: (hwnd: unknown) => (IsWindowVisible(hwnd) as number) !== 0,
 
     getWindowText(hwnd: unknown): string {
       const buffer = Buffer.alloc(1024)
