@@ -55,8 +55,11 @@ function configPath(userDataDir: string): string {
   return join(userDataDir, 'config.json')
 }
 
-/** Raw JSON object, or an empty one when the file is missing or unreadable. */
-function readRaw(userDataDir: string): Record<string, unknown> {
+/**
+ * Raw JSON object, or an empty one when the file is missing or unreadable.
+ * Exported so the model-list handler can read a key saved since launch.
+ */
+export function readRawConfig(userDataDir: string): Record<string, unknown> {
   try {
     const parsed: unknown = JSON.parse(readFileSync(configPath(userDataDir), 'utf8'))
     if (typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)) {
@@ -80,7 +83,7 @@ export function maskKey(key: string): string {
 }
 
 export function readSettings(userDataDir: string): SettingsView {
-  const raw = readRaw(userDataDir)
+  const raw = readRawConfig(userDataDir)
   const observer = typeof raw.observer === 'object' && raw.observer !== null
     ? raw.observer as Record<string, unknown>
     : {}
@@ -128,7 +131,7 @@ function setIfPresent(target: Record<string, unknown>, key: string, value: strin
  * settings survive an edit from the card.
  */
 export function writeSettings(userDataDir: string, patch: SettingsPatch): SettingsView {
-  const raw = readRaw(userDataDir)
+  const raw = readRawConfig(userDataDir)
   setIfPresent(raw, 'apiKey', patch.apiKey)
   setIfPresent(raw, 'baseUrl', patch.baseUrl)
   setIfPresent(raw, 'model', patch.model)

@@ -4,7 +4,7 @@ import { app, BrowserWindow, clipboard, dialog, globalShortcut, ipcMain, Menu, n
 import { createChatHandler } from './chat-handler.js'
 import type { ChatService } from './chat-handler.js'
 import { loadConfig, readConfigFile } from './config.js'
-import { clampScale, readSettings, writeSettings } from './settings.js'
+import { clampScale, readRawConfig, readSettings, writeSettings } from './settings.js'
 import { locateZhihuCli } from './zhihu-locate.js'
 import { listModels } from './providers.js'
 import { summarizeCard } from './quick-summary.js'
@@ -379,9 +379,15 @@ if (!gotLock) {
     // from a real list instead of a name the user has to remember.
     ipcMain.handle(CHANNELS.settingsModels, async (_event, payload: unknown) => {
       const patch = typeof payload === 'object' && payload !== null ? payload as Record<string, unknown> : {}
-      const baseUrl = typeof patch.baseUrl === 'string' ? patch.baseUrl : readSettings(userData).baseUrl
+      // The stored settings are re-read here: rawConfig is the snapshot taken at
+      // launch, so a key saved since then would still be missing and the vendor
+      // would answer 401.
+      const stored = readSettings(userData)
+      const baseUrl = typeof patch.baseUrl === 'string' && patch.baseUrl.trim() !== ''
+        ? patch.baseUrl
+        : stored.baseUrl
       const typedKey = typeof patch.apiKey === 'string' ? patch.apiKey.trim() : ''
-      const apiKey = typedKey !== '' ? typedKey : text(rawConfig.apiKey) ?? ''
+      const apiKey = typedKey !== '' ? typedKey : text(readRawConfig(userData).apiKey) ?? ''
       return listModels({ baseUrl, apiKey })
     })
     ipcMain.handle(CHANNELS.settingsWrite, (_event, patch: unknown) => {
